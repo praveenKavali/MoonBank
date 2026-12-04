@@ -30,7 +30,6 @@ public class MyUserDetails implements UserDetailsService {
      */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        System.out.println("Debug: Attempting to load user by username: [" + username + "]");
         UserInfo userInfo = repo.findByEmail(username).orElse(null);
         if (userInfo != null) {
             return userInfo;
